@@ -3,6 +3,12 @@
 <head>
   {{- partial "head.html" . }}
 </head>
+{{- if site.Params.maintenance }}
+{{- /* Maintenance mode (hugo.toml): every page shows the same screen. */}}
+<body class="maintenance">
+  {{ partial "maintenance.html" . }}
+</body>
+{{- else }}
 <body>
   <a class="skip" href="#content">{{ i18n "skip_to_content" }}</a>
   {{ partial "header.html" . }}
@@ -11,4 +17,5 @@
   </main>
   {{ partial "footer.html" . }}
 </body>
+{{- end }}
 </html>
