@@ -1,7 +1,8 @@
 {{- /* The maintenance screen, shown on every page when params.maintenance
        is true in hugo.toml. A fake terminal session: the lines appear one
        after another with CSS only (no JavaScript). */}}
-{{- $since := now.UTC.Format "Mon 2006-01-02 15:04 MST" }}
+{{- $day := now.UTC.Format "Mon 2006-01-02" }}
+{{- $time := now.UTC.Format "15:04 MST" }}
 <header class="site-header">
   <span class="prompt">{{ site.Params.prompt }}<span class="dim">:~$</span></span>
 </header>
@@ -20,7 +21,7 @@
     <div class="mnt-status l2">
       <p><span class="dot" aria-hidden="true">●</span> <strong>kazaneko.dev.service</strong> - personal site</p>
       <p class="mnt-loaded"><span class="key">Loaded:</span> loaded (/etc/systemd/system/kazaneko.dev.service; enabled)</p>
-      <p><span class="key">Active:</span> <span class="warn">activating (maintenance)</span> since {{ $since }}</p>
+      <p><span class="key">Active:</span> <span class="warn">activating (maintenance)</span> since <span class="nowrap">{{ $day }}</span> <span class="nowrap">{{ $time }}</span></p>
       <p><span class="key">Docs:</span> <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
     </div>
     <p class="cmd l3">$ sudo ./upgrade.sh</p>
