@@ -26,7 +26,7 @@ capitalizeListTitles = false   # tags stay lowercase, as written
   # Maintenance mode: true = every page of the site (404 included) shows
   # only the maintenance screen (layouts/partials/maintenance.html).
   # Set it back to false and push to bring the site back.
-  maintenance = false
+  maintenance = true
 
 [markup.goldmark.renderer]
   unsafe = false   # no raw HTML in Markdown: safer
