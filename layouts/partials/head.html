@@ -3,8 +3,13 @@
 {{- $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) }}
 {{- if eq .Kind "404" }}{{ $title = printf "404 · %s" site.Title }}{{ end }}
 {{- $description := .Description | default site.Params.description }}
+{{- if site.Params.maintenance }}{{ $title = printf "maintenance · %s" site.Title }}{{ end }}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
+{{- /* During maintenance, search engines should not save the placeholder screen. */}}
+{{- if site.Params.maintenance }}
+<meta name="robots" content="noindex">
+{{- end }}
 <meta name="author" content="{{ site.Params.author }}">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#121410" media="(prefers-color-scheme: dark)">

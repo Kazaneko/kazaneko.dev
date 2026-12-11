@@ -1,0 +1,40 @@
+{{- /* The maintenance screen, shown on every page when params.maintenance
+       is true in hugo.toml. A fake terminal session: the lines appear one
+       after another with CSS only (no JavaScript). */}}
+{{- $day := now.UTC.Format "Mon 2006-01-02" }}
+{{- $time := now.UTC.Format "15:04 MST" }}
+<header class="site-header">
+  <span class="prompt">{{ site.Params.prompt }}<span class="dim">:~$</span></span>
+</header>
+<main id="content" class="mnt">
+  <pre class="mnt-art" aria-hidden="true">
+  /\_/\    <span class="z z3">Z</span>
+ ( -.- )  <span class="z z2">z</span>
+  &gt; ~ &lt;  <span class="z z1">z</span>
+ /     \
+(_|   |_)</pre>
+  <h1 class="mnt-title">Under maintenance<span class="cursor" aria-hidden="true">_</span></h1>
+  <p class="mnt-lead">The site is being worked on. It will be back soon.</p>
+
+  <div class="mnt-term">
+    <p class="cmd l1">$ systemctl status kazaneko.dev</p>
+    <div class="mnt-status l2">
+      <p><span class="dot" aria-hidden="true">●</span> <strong>kazaneko.dev.service</strong> - personal site</p>
+      <p class="mnt-loaded"><span class="key">Loaded:</span> loaded (/etc/systemd/system/kazaneko.dev.service; enabled)</p>
+      <p><span class="key">Active:</span> <span class="warn">activating (maintenance)</span> since <span class="nowrap">{{ $day }}</span> <span class="nowrap">{{ $time }}</span></p>
+      <p><span class="key">Docs:</span> <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+    </div>
+    <p class="cmd l3">$ sudo ./upgrade.sh</p>
+    <ul class="mnt-log">
+      <li class="l4"><span class="ok">[  OK  ]</span> Stopped kazaneko.dev</li>
+      <li class="l5"><span class="ok">[  OK  ]</span> Backed up posts and pages</li>
+      <li class="l6"><span class="busy">[ <span class="spin" aria-hidden="true"></span> ]</span> Rebuilding the site</li>
+    </ul>
+    <p class="mnt-bar l7"><span aria-hidden="true">[<span class="fill"></span>]</span> <span class="dim">working on it…</span></p>
+    <p class="cmd l8">$ <span class="cursor" aria-hidden="true">█</span></p>
+  </div>
+</main>
+<footer class="site-footer is-home">
+  <span class="footer-note"># {{ i18n "footer_note" }} <a href="https://disable-javascript.org/">{{ i18n "footer_nojs" }}</a></span>
+  <span class="footer-contact"><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></span>
+</footer>

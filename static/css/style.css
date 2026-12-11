@@ -282,3 +282,122 @@ pre {
   .ls-pages li { grid-template-columns: 2ch minmax(0, 1fr); column-gap: 0; margin-bottom: 0.6rem; }  /* comment below the name */
   .ls-pages .dim { grid-column: 2; margin-left: 0; }
 }
+
+/* 11) MAINTENANCE SCREEN ---------------------------------------------
+   Only used when params.maintenance is true in hugo.toml
+   (layouts/partials/maintenance.html). Lines appear one after another
+   with CSS animations; with "reduce motion" everything shows at once. */
+.mnt { gap: 0; justify-content: center; }
+.mnt-art {
+  align-self: center;           /* small cat, centred */
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  color: var(--accent);
+  line-height: 1.25;
+  font-size: 1.1rem;
+  /* The "z z Z" stick out on the right: the same room on the left keeps the
+     cat itself in the middle of the page. */
+  padding-left: 3ch;
+}
+.mnt-art .z { animation: snooze 2.4s ease-in-out infinite; }
+.mnt-art .z2 { animation-delay: 0.4s; }
+.mnt-art .z3 { animation-delay: 0.8s; }
+@keyframes snooze { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+.mnt-title, .mnt-lead { text-align: center; max-width: none; text-wrap: balance; }
+.mnt-title { font-size: 2.25rem; }
+.mnt-lead { color: var(--dim); margin-bottom: 3rem; }
+
+.mnt-term {
+  align-self: center;
+  width: 100%;
+  max-width: 84ch;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  padding: 1rem 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.mnt-term p { margin: 0; max-width: none; }
+.mnt-term .cmd { color: var(--fg); margin-top: 0.75rem; }
+.mnt-term .cmd:first-child { margin-top: 0; }
+.mnt-status { margin-left: 1ch; overflow-wrap: anywhere; }
+.mnt-status .key { text-indent: 0; }
+.mnt-status .key { color: var(--dim); display: inline-block; min-width: 8ch; text-align: right; }
+.mnt-status .dot, .warn, .busy { color: var(--accent); }
+.ok, .busy { white-space: pre; }   /* keep the spaces in "[  OK  ]" */
+.ok { color: #7fb35a; }
+@media (prefers-color-scheme: light) { .ok { color: #3d7a1c; } }
+.mnt-log { list-style: none; padding: 0; margin: 0; }
+/* Wrapped lines on small screens: hanging indent, so they line up after
+   the "$ ", the "Active:" label or the "[  OK  ]" box, like a real terminal. */
+.mnt-term .cmd { padding-left: 2ch; text-indent: -2ch; }
+.mnt-status p { padding-left: 9ch; text-indent: -9ch; }
+.mnt-status p:first-child { padding-left: 2ch; text-indent: -2ch; }
+.mnt-log li { padding-left: 9ch; text-indent: -9ch; }
+.mnt-term .nowrap, .mnt-bar .dim { white-space: nowrap; }
+
+/* The little spinner inside "[ ... ]" */
+.spin::before { content: "|"; display: inline-block; width: 4ch; text-align: center; text-indent: 0; animation: spin 0.8s steps(1) infinite; }
+@keyframes spin {
+  0% { content: "|"; } 25% { content: "/"; } 50% { content: "-"; } 75% { content: "\\"; }
+}
+
+/* Progress bar that fills up and starts again */
+.mnt-bar .fill {
+  display: inline-block;
+  width: 24ch;
+  vertical-align: bottom;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--accent);
+}
+.mnt-bar .fill::before {
+  content: "########################";
+  display: inline-block;
+  width: 0;
+  overflow: hidden;
+  vertical-align: bottom;
+  animation: fill 7s steps(24) infinite;
+}
+@keyframes fill { to { width: 100%; } }
+
+/* Lines "typed" one after another */
+.mnt-term > *, .mnt-log li { animation: appear 0.01s backwards; }
+.l1 { animation-delay: 0.3s !important; }
+.l2 { animation-delay: 0.9s !important; }
+.l3 { animation-delay: 1.6s !important; }
+.l4 { animation-delay: 2.1s !important; }
+.l5 { animation-delay: 2.5s !important; }
+.l6 { animation-delay: 2.9s !important; }
+.l7 { animation-delay: 3.2s !important; }
+.l8 { animation-delay: 3.6s !important; }
+@keyframes appear { from { visibility: hidden; } }
+
+.maintenance .site-footer { margin-top: 3rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mnt-bar .fill::before { width: 14ch; }   /* bar stopped at about 60% */
+  .spin::before { content: "~"; }
+}
+
+/* Phones */
+@media (max-width: 40rem) {
+  .mnt-title { font-size: 1.6rem; }
+  .mnt-lead { font-size: 0.875rem; margin-bottom: 2rem; }
+  .mnt-term { font-size: 0.8125rem; padding: 0.75rem; }
+  .mnt-loaded { display: none; }   /* the long path does not fit on a phone */
+  /* Labels no longer in a right-aligned column: less indent, fewer broken lines */
+  .mnt-status .key { min-width: 0; text-align: left; }
+  .mnt-status p { padding-left: 2ch; text-indent: -2ch; }
+  .mnt-bar .fill { width: 12ch; }
+  .mnt-bar .fill::before { animation-timing-function: steps(12); }
+}
+@media (max-width: 40rem) and (prefers-reduced-motion: reduce) {
+  .mnt-bar .fill::before { width: 7ch; }
+}
+/* Very narrow phones (under 360px): slightly smaller terminal text */
+@media (max-width: 22.5rem) {
+  .mnt-term { font-size: 0.75rem; }
+}
